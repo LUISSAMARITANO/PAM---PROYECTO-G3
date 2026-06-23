@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/search"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mis Boletos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item *ngFor="let b of boletos">
+      <ion-label>
+        <h3>{{ b.ruta }}</h3>
+        <p>ID: {{ b.id }} • Fecha: {{ b.fecha }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="boletos.length === 0">
+    <p>No tienes boletos aún.</p>
+  </div>
+</ion-content>

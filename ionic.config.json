@@ -1,0 +1,7 @@
+{
+  "name": "transporteApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

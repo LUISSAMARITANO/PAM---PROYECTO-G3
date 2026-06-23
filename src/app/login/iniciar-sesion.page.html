@@ -1,0 +1,100 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="sticky-toolbar">
+    <ion-title>
+      <img src="/assets/icon/armonia-logo.png" alt="ArmoniA" class="header-scroll-logo" />
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="login-page" [scrollEvents]="true" fullscreen="true">
+  
+  <div class="hero-top">
+    <div class="hero-decor hero-decor-1"></div>
+    <div class="hero-decor hero-decor-2"></div>
+    <div class="hero-content">
+      <p>----------------</p>
+      <h1>Bienvenido</h1>
+      <p>Inicia sesión y disfruta de tus próximos viajes con nosotros.</p>
+    </div>
+  </div>
+
+  <div class="form-panel">
+    <ion-card class="form-card">
+      <ion-card-content>
+        <div class="mode-switch">
+          <button class="mode-btn" [class.active]="isLogin" (click)="isLogin = true">Login</button>
+          <button class="mode-btn" [class.active]="!isLogin" (click)="isLogin = false">Registro</button>
+        </div>
+
+        <div class="form-content">
+          <h2>{{ isLogin ? 'Inicia Sesión' : 'Crear Cuenta' }}</h2>
+          <p class="subtitle">{{ isLogin ? 'Accede a tu cuenta' : 'Completa tus datos para continuar' }}</p>
+
+          <ng-container *ngIf="!isLogin">
+            <div class="form-group">
+              <ion-label>Nombre completo</ion-label>
+              <ion-input
+                fill="solid"
+                placeholder="Juan Pérez"
+                [(ngModel)]="nombre"
+                clearInput
+              ></ion-input>
+            </div>
+          </ng-container>
+
+          <div class="form-group">
+            <ion-label>Email</ion-label>
+            <ion-input
+              fill="solid"
+              type="email"
+              placeholder="tu@email.com"
+              [(ngModel)]="email"
+              clearInput
+            ></ion-input>
+          </div>
+
+          <ng-container *ngIf="!isLogin">
+            <div class="form-group">
+              <ion-label>Teléfono</ion-label>
+              <ion-input
+                fill="solid"
+                type="tel"
+                placeholder="912345678"
+                [(ngModel)]="telefono"
+                clearInput
+              ></ion-input>
+            </div>
+          </ng-container>
+
+          <div class="form-group">
+            <ion-label>Contraseña</ion-label>
+            <ion-input
+              fill="solid"
+              type="password"
+              placeholder="Ingresa tu contraseña"
+              [(ngModel)]="password"
+            ></ion-input>
+          </div>
+
+          <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+          </div>
+
+          <ion-button expand="block" class="action-button" (click)="isLogin ? login() : register()" [disabled]="isLoading">
+            <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+            <span *ngIf="!isLoading">{{ isLogin ? 'Inicia Sesión' : 'Registrarse' }}</span>
+          </ion-button>
+
+          <div class="toggle-mode">
+            <p>
+              {{ isLogin ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?' }}
+              <button (click)="toggleMode()" class="link-btn">
+                {{ isLogin ? 'Regístrate' : 'Inicia Sesión' }}
+              </button>
+            </p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

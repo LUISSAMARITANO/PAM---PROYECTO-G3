@@ -1,0 +1,206 @@
+.passengers-page {
+  --background: #f8fafc; /* Fondo gris claro ultra limpio */
+
+  .passengers-container {
+    padding: 24px 20px;
+
+    h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 0 0 4px 0;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: #64748b;
+      margin: 0 0 24px 0;
+      line-height: 1.4;
+    }
+  }
+
+  /* Pestañas Flotantes tipo Chips */
+  .passenger-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin-bottom: 20px;
+    padding-bottom: 4px;
+    
+    &::-webkit-scrollbar {
+      display: none; /* Ocultar barra fea en móviles */
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      cursor: pointer;
+
+      ion-icon {
+        font-size: 14px;
+      }
+
+      &.active {
+        background: linear-gradient(90deg, #e60000 0%, #ff7e00 100%);
+        color: #ffffff;
+        border-color: transparent;
+        box-shadow: 0 4px 10px rgba(255, 61, 31, 0.15);
+      }
+    }
+  }
+
+  /* Tarjeta contenedora del Formulario */
+  .passenger-card-form {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+    border: 1px solid #f1f5f9;
+
+    .card-form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+
+      h3 {
+        font-size: 15px;
+        font-weight: 700;
+        color: #334155;
+        margin: 0;
+      }
+
+      .seat-badge {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        background: #fff1ed;
+        color: #ff4e1d;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  /* Estilización de los Grupos de Input */
+  .form-group {
+    margin-bottom: 16px;
+
+    ion-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .input-container {
+      display: flex;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0 14px;
+      transition: all 0.2s ease;
+
+      .input-icon {
+        color: #94a3b8;
+        font-size: 18px;
+        margin-right: 10px;
+      }
+
+      ion-input {
+        --padding-start: 0;
+        --padding-top: 12px;
+        --padding-bottom: 12px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #1e293b;
+      }
+
+      /* Efecto Focus al escribir */
+      &:focus-within {
+        border-color: #ff8d15;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(255, 141, 21, 0.08);
+
+        .input-icon {
+          color: #ff4e1d;
+        }
+      }
+    }
+  }
+}
+
+/* Toolbar superior unificado de Turismo Armonía */
+.sticky-toolbar {
+  --background: linear-gradient(90deg, #e60000 0%, #ff7e00 100%) !important;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .page-logo {
+    height: 28px;
+    object-fit: contain;
+  }
+}
+
+/* Footer Premium con Botones de Acción */
+.custom-footer {
+  background: #ffffff;
+  padding: 16px 20px calc(10px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
+
+  .footer-buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+
+    ion-button {
+      margin: 0;
+      flex: 1;
+      height: 48px;
+      font-weight: 700;
+      font-size: 15px;
+      --border-radius: 12px;
+    }
+
+    .btn-back {
+      --color: #64748b;
+      --border-color: #cbd5e1;
+    }
+
+    .btn-continue {
+      --background: linear-gradient(135deg, #ff3d1f 0%, #ff8d15 100%);
+      --box-shadow: 0 4px 12px rgba(255, 61, 31, 0.24);
+      color: #ffffff;
+    }
+  }
+
+  .copyright {
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+    margin: 0;
+  }
+}

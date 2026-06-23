@@ -1,0 +1,207 @@
+/* ==========================================================================
+   HEADER COMPARTIDO (Estilo idéntico al Login)
+   ========================================================================== */
+ion-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  box-shadow: none;
+}
+
+.sticky-toolbar {
+  --background: linear-gradient(90deg, #e60000 0%, #ff7e00 100%) !important;
+  --color: #ffffff;
+  --border-width: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Tamaño base para el logo en cualquier header */
+.header-scroll-logo {
+  height: 32px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Regla EXCLUSIVA para cuando queremos el logo a la izquierda (Ventana de búsqueda) */
+.logo-izquierda .header-scroll-logo {
+  margin: 0; /* Elimina cualquier centrado automático */
+  margin-left: 16px; /* Despega sutilmente el logo del borde de la pantalla */
+}
+
+/* ==========================================================================
+   VISTA DE BÚSQUEDA (.search-page)
+   ========================================================================== */
+.search-page {
+  /* Fondo general idéntico al del login, eliminando el tono verde */
+  --background: #f4f8ff;
+  min-height: 100%;
+}
+
+/* Banner superior reducido (solo sirve de anclaje para la tarjeta) */
+.hero-top-short {
+  position: relative;
+  background: linear-gradient(90deg, #e60000 0%, #ff7e00 100%) !important;
+  border-bottom-left-radius: 42px;
+  border-bottom-right-radius: 42px;
+  padding-top: calc(70px + env(safe-area-inset-top, 0px));
+  height: 120px; /* Recorte estratégico para que simule continuidad */
+  overflow: hidden;
+}
+
+/* Círculos decorativos de fondo */
+.hero-decor {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.22;
+}
+.hero-decor-1 {
+  width: 120px;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.35);
+  top: -20px;
+  right: -40px;
+}
+.hero-decor-2 {
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 197, 146, 0.28);
+  bottom: -40px;
+  left: 20px;
+}
+
+/* Contenedor del panel */
+.form-panel {
+  margin: -60px 20px 20px; /* Sube la tarjeta para morder el degradado */
+}
+
+.form-card {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 30px 70px rgba(34, 69, 159, 0.12);
+  overflow: hidden;
+  margin: 0;
+}
+
+.form-content {
+  padding: 32px 22px 26px;
+
+  h2 {
+    margin: 0 0 28px 0;
+    text-align: center;
+    color: #1e2530;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+}
+
+/* Grupos de campos */
+.form-group {
+  margin-bottom: 20px;
+
+  ion-label {
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Espacio entre el icono y el texto */
+    margin-bottom: 10px;
+    color: #6d4a3c;
+    font-size: 13px;
+    font-weight: 700;
+
+    ion-icon {
+      font-size: 16px;
+      color: #ff3f17; /* Iconos con el color primario de Armonía */
+    }
+  }
+}
+
+/* Estilos para los Selects de Ionic e Input nativo de fecha */
+.custom-select, 
+.date-input-wrapper {
+  --background: #fff4f1;
+  --border-radius: 16px;
+  --placeholder-color: #a3877b;
+  --placeholder-opacity: 0.7;
+  background: #fff4f1;
+  border-radius: 16px;
+  font-size: 15px;
+  color: #1e2530;
+  width: 100%;
+}
+
+/* Ajustes estructurales internos de los selectores */
+.custom-select {
+  padding: 14px 16px;
+  
+  &::part(container) {
+    width: 100%;
+  }
+  &::part(icon) {
+    color: #ff8d15;
+    opacity: 1;
+  }
+}
+
+/* Input de tipo fecha nativo adaptado perfectamente */
+.date-input-wrapper {
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  height: 51px; /* Iguala la altura de los ion-select */
+
+  .custom-date {
+    width: 100%;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    color: #1e2530;
+    outline: none;
+    padding: 0;
+
+    &::-webkit-calendar-picker-indicator {
+      filter: invert(47%) sepia(91%) saturate(3130%) hue-rotate(346deg) brightness(101%) contrast(101%);
+      cursor: pointer;
+    }
+  }
+}
+
+/* Botón de acción principal */
+.action-button {
+  --border-radius: 16px;
+  --background: linear-gradient(135deg, #ff3d1f 0%, #ff8d15 100%);
+  --box-shadow: 0 16px 30px rgba(255, 63, 23, 0.20);
+  height: 52px;
+  margin-top: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.search-footer {
+  background: #f4f8ff;
+  text-align: center;
+  padding: 12px 0;
+
+  p {
+    margin: 0;
+    font-size: 11px;
+    color: #8f7970;
+    font-weight: 500;
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .form-panel {
+    margin: -60px 16px 16px;
+  }
+  .form-content {
+    padding: 26px 18px 22px;
+    h2 { font-size: 21px; }
+  }
+}

@@ -1,0 +1,88 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="sticky-toolbar">
+    <div class="header-inner">
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/seats" color="light" text=""></ion-back-button>
+      </ion-buttons>
+      <div class="logo">
+        <img src="/assets/icon/armonia-logo.png" alt="Turismo Armonía" class="page-logo" />
+      </div>
+      <ion-buttons slot="end">
+        <ion-menu-button color="light"></ion-menu-button>
+      </ion-buttons>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="passengers-page">
+  <div class="passengers-container">
+    <h2>Información de pasajeros</h2>
+    <p class="section-subtitle">Por favor, ingresa los datos tal como aparecen en el documento de identidad.</p>
+
+    <div class="passenger-tabs" *ngIf="pasajeros.length > 1">
+      <button *ngFor="let p of pasajeros; let i = index" (click)="irAlPasajero(i)" [class.active]="pasajeroActual === i"
+        class="tab-btn">
+        <ion-icon name="person-outline"></ion-icon>
+        <span>Pasajero {{ i + 1 }}</span>
+      </button>
+    </div>
+
+    <div class="passenger-card-form">
+      <div class="card-form-header">
+        <h3>Datos del Pasajero {{ pasajeroActual + 1 }}</h3>
+        <span class="seat-badge">
+          <ion-icon name="pin-outline"></ion-icon>
+          Asiento {{ asientosSeleccionados[pasajeroActual]?.numero || 'N/A' }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <ion-label>Nombre completo</ion-label>
+        <div class="input-container">
+          <ion-icon name="person-outline" class="input-icon"></ion-icon>
+          <ion-input placeholder="Nombre y apellido" [(ngModel)]="pasajeros[pasajeroActual].nombre"
+            (ionChange)="updatePasajero(pasajeroActual, 'nombre', pasajeros[pasajeroActual].nombre)"></ion-input>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <ion-label>DNI / Documento de Identidad</ion-label>
+        <div class="input-container">
+          <ion-icon name="card-outline" class="input-icon"></ion-icon>
+          <ion-input type="text" placeholder="Número de documento" [(ngModel)]="pasajeros[pasajeroActual].dni"
+            (ionChange)="updatePasajero(pasajeroActual, 'dni', pasajeros[pasajeroActual].dni)"></ion-input>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <ion-label>Correo electrónico</ion-label>
+        <div class="input-container">
+          <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+          <ion-input type="email" placeholder="correo@ejemplo.com" [(ngModel)]="pasajeros[pasajeroActual].email"
+            (ionChange)="updatePasajero(pasajeroActual, 'email', pasajeros[pasajeroActual].email)"></ion-input>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <ion-label>Teléfono móvil</ion-label>
+        <div class="input-container">
+          <ion-icon name="call-outline" class="input-icon"></ion-icon>
+          <ion-input type="tel" placeholder="Número de teléfono" [(ngModel)]="pasajeros[pasajeroActual].telefono"
+            (ionChange)="updatePasajero(pasajeroActual, 'telefono', pasajeros[pasajeroActual].telefono)"></ion-input>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border custom-footer">
+  <div class="footer-buttons">
+    <ion-button expand="block" fill="outline" class="btn-back" (click)="volver()">
+      Volver
+    </ion-button>
+    <ion-button expand="block" class="btn-continue" (click)="continuar()">
+      Continuar
+    </ion-button>
+  </div>
+  <p class="copyright">© 2026 Turismo Armonía · Todos los derechos reservados</p>
+</ion-footer>

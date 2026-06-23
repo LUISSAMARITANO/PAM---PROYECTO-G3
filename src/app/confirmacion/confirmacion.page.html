@@ -1,0 +1,106 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <div class="header-inner">
+      <div class="logo">
+        <img src="/assets/icon/armonia-logo.png" alt="ArmoniA" class="page-logo" />
+      </div>
+      <ion-buttons slot="end">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="confirmation-container">
+    
+    <div class="success-section">
+      <div class="success-icon-circle">
+        <ion-icon name="checkmark-sharp" class="success-icon"></ion-icon>
+      </div>
+      <h1>¡Compra exitosa!</h1>
+      <p>Tu reserva ha sido confirmada con éxito</p>
+    </div>
+
+    <div class="ticket-receipt" *ngIf="reserva">
+      
+      <div class="ticket-header-card">
+        <span class="ticket-label">NÚMERO DE RESERVA</span>
+        <h2 class="reservation-number">{{ numeroReserva }}</h2>
+        <p class="small-text">Presenta este código al abordar o guarda la referencia</p>
+      </div>
+
+      <div class="ticket-body">
+        
+        <div class="detail-row">
+          <div class="item-info">
+            <ion-icon name="bus-outline"></ion-icon>
+            <div>
+              <span class="detail-label">Ruta y Empresa</span>
+              <p class="detail-value">{{ reserva.bus?.empresa }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="item-info">
+            <ion-icon name="people-outline"></ion-icon>
+            <div>
+              <span class="detail-label">Pasajeros registrados</span>
+              <div class="passenger-list">
+                <div class="passenger" *ngFor="let p of reserva.pasajeros; let i = index">
+                  <span class="p-index">Pasajero {{ i + 1 }}:</span>
+                  <span class="p-name">{{ p.nombre }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="item-info">
+            <ion-icon name="pin-outline"></ion-icon>
+            <div>
+              <span class="detail-label">Asientos asignados</span>
+              <p class="detail-value seating-highlight">{{ getAsientosFormato() }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket-divider">
+          <div class="notch left"></div>
+          <div class="notch right"></div>
+        </div>
+
+        <div class="detail-row total-row">
+          <div class="item-info">
+            <ion-icon name="cash-outline"></ion-icon>
+            <div>
+              <span class="detail-label">Total pagado</span>
+              <p class="total-price">S/ {{ reserva.total }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box-alert">
+      <ion-icon name="mail-unread-outline"></ion-icon>
+      <p>Hemos enviado la confirmación y los boletos digitales a los correos electrónicos provistos. Este número de reserva ya está guardado en el sistema del bus.</p>
+    </div>
+
+    <div class="action-buttons">
+      <ion-button expand="block" fill="outline" class="btn-download" (click)="descargarBoleto()">
+        <ion-icon name="download-outline" slot="start"></ion-icon>
+        Descargar boleto
+      </ion-button>
+      <ion-button expand="block" class="btn-search-new" (click)="nuevaBusqueda()">
+        Nueva búsqueda
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <p class="copyright">© 2026 Turismo Armonía · Todos los derechos reservados</p>
+</ion-footer>

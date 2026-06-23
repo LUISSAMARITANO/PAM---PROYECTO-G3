@@ -1,0 +1,64 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="sticky-toolbar">
+    <ion-buttons slot="start" class="logo-izquierda">
+      <img src="/assets/icon/armonia-logo.png" alt="ArmoniA" class="header-scroll-logo" />
+    </ion-buttons>
+    
+    <ion-buttons slot="end">
+      <ion-menu-button color="light"></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="search-page" fullscreen="true">
+  <div class="hero-top-short">
+    <div class="hero-decor hero-decor-1"></div>
+    <div class="hero-decor hero-decor-2"></div>
+  </div>
+
+  <div class="form-panel">
+    <ion-card class="form-card">
+      <div class="form-content">
+        <h2>¡Compra tu pasaje en segundos!</h2>
+        
+        <div class="form-group">
+          <ion-label><ion-icon name="location-outline"></ion-icon> Origen</ion-label>
+          <ion-select placeholder="Selecciona origen" interface="popover" class="custom-select" [(ngModel)]="origen">
+            <ion-select-option *ngFor="let c of ciudades" [value]="c">{{c}}</ion-select-option>
+          </ion-select>
+        </div>
+
+        <div class="form-group">
+          <ion-label><ion-icon name="location-outline"></ion-icon> Destino</ion-label>
+          <ion-select placeholder="Selecciona destino" interface="popover" class="custom-select" [(ngModel)]="destino">
+            <ion-select-option *ngFor="let c of ciudades" [value]="c">{{c}}</ion-select-option>
+          </ion-select>
+        </div>
+
+        <div class="form-group">
+          <ion-label><ion-icon name="calendar-outline"></ion-icon> Fecha de viaje</ion-label>
+          <div class="date-input-wrapper">
+            <input type="date" class="custom-date" [(ngModel)]="fecha">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <ion-label><ion-icon name="person-outline"></ion-icon> Pasajeros</ion-label>
+          <ion-select placeholder="1 pasajero" interface="popover" class="custom-select" [(ngModel)]="pasajeros">
+            <ion-select-option *ngFor="let n of listaPasajeros" [value]="n">
+              {{ n }} {{ n === 1 ? 'pasajero' : 'pasajeros' }}
+            </ion-select-option>
+          </ion-select>
+        </div>
+
+        <ion-button expand="block" class="action-button" (click)="buscarViajes()">
+          Buscar viajes
+        </ion-button>
+      </div>
+    </ion-card>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border search-footer">
+  <p>© 2026 Turismo Armonía · Todos los derechos reservados</p>
+</ion-footer>

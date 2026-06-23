@@ -1,0 +1,147 @@
+.welcome-content {
+  --background: linear-gradient(
+    135deg,
+    #c62828 0%,
+    #e53935 45%,
+    #ff6f00 100%
+  );
+}
+
+.hero {
+  height: 85vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  padding: 30px;
+}
+
+.hero-logo {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+
+  margin-bottom: 1px;
+
+  filter: drop-shadow(
+    0 6px 15px rgba(0, 0, 0, 0.15)
+  );
+}
+
+.hero h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 2rem;
+  font-weight: 700;
+
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  margin-top: 8px;
+  margin-bottom: 30px;
+
+  color: rgba(255, 255, 255, 0.9);
+
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.actions {
+  width: 100%;
+  max-width: 280px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.btn-login {
+  width: 70%;
+  --background: #ffffff;
+  --color: #ff5a1f;
+
+  --background-hover: #f8f8f8;
+  --background-activated: #f1f1f1;
+  --background-focused: #f8f8f8;
+
+  --border-radius: 30px;
+
+  height: 48px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ENLACE REGISTRO */
+
+.register-link {
+  background: transparent;
+  border: none;
+
+  color: rgba(255, 255, 255, 0.95);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  padding: 4px;
+
+  transition: 0.3s;
+}
+
+.register-link:hover {
+  opacity: 0.8;
+}
+
+/* DECORACIÓN DE FONDO */
+
+.welcome-content::before {
+  content: "";
+
+  position: absolute;
+
+  width: 250px;
+  height: 250px;
+
+  top: -100px;
+  right: -100px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border-radius: 40px;
+
+  transform: rotate(-30deg);
+}
+
+.welcome-content::after {
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  bottom: -100px;
+  left: -100px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border-radius: 40px;
+
+  transform: rotate(-30deg);
+}

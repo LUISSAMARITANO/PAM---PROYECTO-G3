@@ -1,0 +1,73 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="sticky-toolbar">
+    <ion-buttons slot="start" class="logo-izquierda">
+      <img src="/assets/icon/armonia-logo.png" alt="ArmoniA" class="header-scroll-logo" />
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-menu-button color="light"></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="buses-page" fullscreen="true">
+  <div class="hero-top-short">
+    <div class="title-section">
+      <h1>Buses disponibles</h1>
+      <p *ngIf="searchParams">
+        <ion-icon name="bus-outline"></ion-icon> 
+        {{ searchParams.origen }} → {{ searchParams.destino }} · {{ searchParams.fecha }}
+      </p>
+    </div>
+    <div class="hero-decor hero-decor-1"></div>
+    <div class="hero-decor hero-decor-2"></div>
+  </div>
+
+  <div class="main-container">
+    <ion-card *ngFor="let bus of buses" class="bus-card">
+      <ion-card-content>
+        <div class="card-header-row">
+          <span class="bus-code">{{ bus.id }}</span>
+          <span class="bus-badge">{{ bus.empresa }}</span>
+        </div>
+
+        <div class="time-row">
+          <div class="time-item">
+            <ion-icon name="time-outline" class="orange-icon"></ion-icon>
+            <span class="time-text">{{ bus.salida }}</span>
+          </div>
+          <span class="line-divider"></span>
+          <div class="time-item">
+            <ion-icon name="time-outline" class="orange-icon"></ion-icon>
+            <span class="time-text">{{ bus.llegada }}</span>
+          </div>
+          <span class="duration">{{ bus.duracion }}</span>
+        </div>
+
+        <div class="amenities-row">
+          <div class="icons">
+            <ion-icon name="wifi-outline" *ngIf="bus.servicios.includes('wifi')"></ion-icon>
+            <ion-icon name="fast-food-outline" *ngIf="bus.servicios.includes('snack')"></ion-icon>
+            <ion-icon name="snow-outline"></ion-icon> 
+          </div>
+          <span class="seats">
+            <ion-icon name="checkmark-circle-outline"></ion-icon> {{ bus.asientos }} asientos disponibles
+          </span>
+        </div>
+
+        <div class="price-section">
+          <div class="price-val">
+            <span class="currency">S/ </span><span class="amount">{{ bus.precio }}</span>
+            <p class="per-person">por persona</p>
+          </div>
+          <ion-button class="action-button buy-button" (click)="seleccionarBus(bus)">
+            Comprar
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border buses-footer">
+  <p>© 2026 Turismo Armonía · Todos los derechos reservados</p>
+</ion-footer>

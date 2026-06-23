@@ -1,0 +1,261 @@
+.seats-page {
+  --background: #f8fafc;
+
+  .seats-container {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 0 0 6px 0;
+      text-align: center;
+    }
+
+    .instruction {
+      font-size: 14px;
+      color: #64748b;
+      margin: 0 0 20px 0;
+      text-align: center;
+
+      .highlight {
+        color: #ff4e1d;
+        font-weight: 700;
+      }
+    }
+  }
+
+  /* Leyenda estilo Chips modernos */
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    background: #ffffff;
+    padding: 10px 16px;
+    border-radius: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-bottom: 28px;
+    width: 100%;
+    max-width: 340px;
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      span {
+        font-size: 12px;
+        font-weight: 600;
+        color: #475569;
+      }
+    }
+  }
+
+  /* Muestras de la leyenda y base de asientos comunes */
+  .seat-sample {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+  }
+
+  /* ESTADOS COLORIMÉTRICOS (Sintonizados con la marca) */
+  .available { background-color: #cbd5e1; } // Gris limpio, descansa la vista
+  .selected { background: linear-gradient(135deg, #ff3d1f, #ff8d15); } // Naranja corporativo vibrante
+  .occupied { background-color: #475569; opacity: 0.4; } // Gris oscuro apagado
+
+  /* Estructura del Vehículo */
+  .bus-frame {
+    background: #ffffff;
+    border: 3px solid #e2e8f0;
+    border-radius: 24px 24px 16px 16px;
+    padding: 16px;
+    width: 100%;
+    max-width: 340px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    margin-bottom: 24px;
+  }
+
+  .bus-front {
+    border-bottom: 2px dashed #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: flex-end;
+
+    .conductor-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #94a3b8;
+      margin-right: 8px;
+
+      .steering-wheel {
+        font-size: 24px;
+        animation: spin 10s linear infinite;
+      }
+      p {
+        margin: 2px 0 0 0;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+
+  .bus-layout {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .seats-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .seats-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  /* El botón transformado en un asiento real */
+  .seat-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 8px 8px 4px 4px;
+    position: relative;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15); /* Efecto relieve inferior */
+
+    .seat-cushion {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    &.available .seat-cushion {
+      color: #475569; /* Contraste oscuro sobre gris claro */
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+  }
+
+  /* Pasillo central */
+  .bus-aisle {
+    width: 30px;
+  }
+
+  /* Tarjeta Resumen de Compra */
+  .selected-seats-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 14px 20px;
+    width: 100%;
+    max-width: 340px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .card-info {
+      display: flex;
+      flex-direction: column;
+
+      .label {
+        font-size: 11px;
+        color: #94a3b8;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .value {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-top: 2px;
+      }
+      .price {
+        font-size: 18px;
+        font-weight: 800;
+        color: #ff4e1d;
+        margin-top: 2px;
+      }
+    }
+
+    .card-divider {
+      width: 1px;
+      height: 30px;
+      background-color: #f1f5f9;
+    }
+  }
+}
+
+/* Toolbar superior unificado con el de la lista de buses */
+.sticky-toolbar {
+  --background: linear-gradient(90deg, #e60000 0%, #ff7e00 100%) !important;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .page-logo {
+    height: 28px;
+    object-fit: contain;
+  }
+}
+
+/* Footer premium y espaciado */
+.custom-footer {
+  background: #ffffff;
+  padding: 16px 20px calc(10px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
+
+  .footer-buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+
+    ion-button {
+      margin: 0;
+      flex: 1;
+      height: 48px;
+      font-weight: 700;
+      font-size: 15px;
+      --border-radius: 12px;
+    }
+
+    .btn-back {
+      --color: #64748b;
+      --border-color: #cbd5e1;
+    }
+
+    .btn-continue {
+      --background: linear-gradient(135deg, #ff3d1f 0%, #ff8d15 100%);
+      --box-shadow: 0 4px 12px rgba(255, 61, 31, 0.24);
+      color: #ffffff;
+    }
+  }
+
+  .copyright {
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+    margin: 0;
+  }
+}

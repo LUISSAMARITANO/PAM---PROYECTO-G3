@@ -1,0 +1,289 @@
+/* ==========================================================================
+   HEADER & BANNER (Continuidad de Marca ArmoniA)
+   ========================================================================== */
+ion-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  box-shadow: none;
+}
+
+.sticky-toolbar {
+  --background: linear-gradient(90deg, #e60000 0%, #ff7e00 100%) !important;
+  --color: #ffffff;
+  --border-width: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.header-scroll-logo {
+  height: 32px;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-izquierda .header-scroll-logo {
+  margin: 0;
+  margin-left: 16px;
+}
+
+/* Banner de fondo: Lo estiramos hacia abajo usando padding-bottom */
+.hero-top-short {
+  position: relative;
+  background: linear-gradient(90deg, #e60000 0%, #ff7e00 100%) !important;
+  border-bottom-left-radius: 42px;
+  border-bottom-right-radius: 42px;
+  /* Espacio superior para la barra de estado */
+  padding-top: calc(75px + env(safe-area-inset-top, 0px));
+  /* Espacio interno abajo: esto hace que el naranja continúe por detrás del texto */
+  padding-bottom: 70px; 
+  height: auto; /* Dejamos que el tamaño lo definan los paddings de forma limpia */
+  overflow: hidden;
+}
+
+.hero-decor {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.18;
+}
+.hero-decor-1 { width: 120px; height: 120px; background: #fff; top: -20px; right: -30px; }
+.hero-decor-2 { width: 90px; height: 90px; background: #ffc592; bottom: -35px; left: 15px; }
+
+/* ==========================================================================
+   CONTENIDO DE LA VENTANA DE BUSES
+   ========================================================================== */
+.buses-page {
+  --background: #f4f8ff; /* Fondo sutil idéntico al login */
+  min-height: 100%;
+}
+
+.main-container {
+  padding: 0 20px 24px;
+  margin-top: -45px; /* Hace flotar sutilmente la sección de arriba */
+  position: relative;
+  z-index: 10;
+}
+
+/* Títulos principales: Ahora respiran con comodidad dentro del naranja */
+.title-section {
+  color: #ffffff;
+  position: relative;
+  z-index: 15;
+  /* CORRECCIÓN: Añadimos 20px a la izquierda para alinearlo con las tarjetas */
+  padding: 0 4px 0 20px; 
+
+  h1 {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  }
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+
+    ion-icon {
+      font-size: 15px;
+    }
+  }
+}
+
+/* Contenedor de Tarjetas: Ahora sí sube para morder el fondo naranja sin pisar el texto */
+.main-container {
+  padding: 0 20px 24px;
+  margin-top: -45px; /* Margen negativo perfecto para el efecto flotante */
+  position: relative;
+  z-index: 20;
+}
+
+/* Rediseño Completo de Tarjetas de Bus */
+.bus-card {
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 16px 36px rgba(34, 69, 159, 0.07);
+  margin: 0 0 18px 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 141, 21, 0.05);
+
+  ion-card-content {
+    padding: 20px;
+  }
+}
+
+/* Fila Superior: Código y Tag de Empresa */
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  .bus-code {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1e2530;
+    letter-spacing: 0.5px;
+  }
+
+  .bus-badge {
+    background: #fff1ea;
+    color: #ff5722;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+}
+
+/* Fila Central: Tiempos y Duración */
+.time-row {
+  display: flex;
+  align-items: center;
+  background: #fffcfb;
+  padding: 12px 14px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  border: 1px dashed rgba(255, 63, 23, 0.12);
+
+  .time-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .orange-icon {
+      color: #ff8d15;
+      font-size: 16px;
+    }
+
+    .time-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2b3442;
+    }
+  }
+
+  .line-divider {
+    flex: 1;
+    height: 1px;
+    background: #eddcd4;
+    margin: 0 12px;
+    position: relative;
+  }
+
+  .duration {
+    font-size: 12px;
+    font-weight: 600;
+    color: #8c7368;
+    margin-left: 6px;
+  }
+}
+
+/* Fila de Servicios e Información de Asientos */
+.amenities-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 4px;
+
+  .icons {
+    display: flex;
+    gap: 12px;
+    color: #a3877b;
+
+    ion-icon {
+      font-size: 18px;
+      transition: color 0.3s;
+      
+      &:hover { color: #ff3d1f; }
+    }
+  }
+
+  .seats {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #388e3c; /* Verde sutil que denota éxito o disponibilidad */
+    
+    ion-icon { font-size: 14px; }
+  }
+}
+
+/* Fila Inferior: Precios y Botón de Compra */
+.price-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f4ece8;
+  padding-top: 16px;
+
+  .price-val {
+    color: #1e2530;
+    
+    .currency {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ff3d1f;
+    }
+
+    .amount {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .per-person {
+      margin: 2px 0 0 0;
+      font-size: 11px;
+      color: #8f7970;
+      font-weight: 600;
+    }
+  }
+}
+
+/* Botón de compra unificado con el estilo de la App */
+.action-button.buy-button {
+  --border-radius: 14px;
+  --background: linear-gradient(135deg, #ff3d1f 0%, #ff8d15 100%);
+  --box-shadow: 0 8px 20px rgba(255, 63, 23, 0.18);
+  height: 44px;
+  width: 130px;
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.buses-footer {
+  background: #f4f8ff;
+  text-align: center;
+  padding: 16px 0;
+
+  p {
+    margin: 0;
+    font-size: 11px;
+    color: #8f7970;
+    font-weight: 500;
+  }
+}
+
+/* Ajustes Responsive */
+@media (max-width: 480px) {
+  .main-container { padding: 0 16px 16px; }
+  .title-section h1 { font-size: 22px; }
+  .time-row .time-text { font-size: 14px; }
+  .price-section .price-val .amount { font-size: 23px; }
+  .action-button.buy-button { width: 115px; height: 42px; }
+}

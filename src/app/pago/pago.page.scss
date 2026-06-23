@@ -1,0 +1,320 @@
+// Variables globales de color del proyecto
+$primary-gradient: linear-gradient(135deg, #ff3d1f 0%, #ff8d15 100%) !important;
+$primary-color: #ff4500;
+$dark-text: #1a2530;
+$light-bg: #f8fafd;
+$border-color: #eef2f6;
+
+ion-toolbar {
+  --background: linear-gradient(90deg, #e60000 0%, #ff7e00 100%) !important;
+  --border-width: 0;
+  border-bottom: 1px solid $border-color;
+  
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 8px;
+    
+    .page-logo {
+      height: 28px;
+      object-fit: contain;
+    }
+  }
+}
+
+ion-content {
+  --background: #{$light-bg};
+}
+
+.payment-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.left-section {
+  flex: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.right-section {
+  flex: 1;
+  position: sticky;
+  top: 20px;
+}
+
+// Tarjetas de contenido
+.info-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f0f4f8;
+
+  .card-title-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f6f8fb;
+    padding-bottom: 10px;
+
+    .title-icon {
+      font-size: 22px;
+      color: $primary-color;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: $dark-text;
+    }
+  }
+}
+
+// Renderizado de pasajeros individuales
+.passenger-item {
+  background: #fbfcfe;
+  border: 1px solid #eef2f7;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .passenger-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    
+    .passenger-num {
+      font-weight: 700;
+      color: $dark-text;
+      font-size: 15px;
+    }
+
+    .seat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 69, 0, 0.08);
+      color: $primary-color;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  }
+}
+
+.details-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    padding: 4px 0;
+    border-bottom: 1px dashed #f0f3f6;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      color: #788896;
+    }
+
+    .detail-value {
+      font-weight: 600;
+      color: $dark-text;
+      text-align: right;
+    }
+
+    .detail-value-email {
+      font-weight: 600;
+      color: $dark-text;
+      font-size: 12px;
+      word-break: break-all;
+      text-align: right;
+    }
+  }
+}
+
+// Cajas de Opciones de Pago (Radio Buttons personalizados)
+.payment-option-box {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: all 0.2s ease;
+  background: #fff;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  ion-radio {
+    width: 100%;
+    padding: 14px 16px;
+    --color: #a0aec0;
+    --color-checked: #{$primary-color};
+
+    .radio-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: $dark-text;
+      font-weight: 600;
+      font-size: 14.5px;
+
+      ion-icon {
+        font-size: 18px;
+        color: #4a5568;
+      }
+    }
+  }
+
+  &.active {
+    border-color: $primary-color;
+    background: rgba(255, 69, 0, 0.02);
+    box-shadow: 0 2px 8px rgba(255, 69, 0, 0.06);
+
+    .radio-content ion-icon {
+      color: $primary-color;
+    }
+  }
+}
+
+// Tarjeta Resumen Derecho
+.summary-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2f6;
+  overflow: hidden;
+
+  .summary-header {
+    background: $primary-gradient;
+    padding: 16px 20px;
+    
+    h3 {
+      margin: 0;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+    }
+  }
+
+  .summary-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .summary-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+
+    .item-lbl {
+      color: #64748b;
+    }
+    .item-val {
+      font-weight: 600;
+      color: $dark-text;
+    }
+    .font-highlight {
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .seat-list {
+      color: $primary-color;
+    }
+  }
+
+  .summary-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 6px 0;
+  }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+
+    .total-lbl {
+      font-size: 15px;
+      font-weight: 700;
+      color: $dark-text;
+    }
+
+    .total-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: $primary-color;
+    }
+  }
+}
+
+// Footer y Botones de acción
+.footer-action-container {
+  background: #fff;
+  padding: 16px 24px;
+  border-top: 1px solid $border-color;
+  text-align: center;
+
+  .footer-buttons {
+    display: flex;
+    gap: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+
+    ion-button {
+      flex: 1;
+      height: 48px;
+      font-weight: 700;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .btn-back {
+      --color: #64748b;
+    }
+
+    .btn-confirm {
+--background: linear-gradient(135deg, #ff3d1f 0%, #ff8d15 100%) !important;
+      --border-radius: 10px;
+    }
+  }
+
+  .copyright {
+    margin-top: 12px;
+    margin-bottom: 0;
+    font-size: 11px;
+    color: #94a3b8;
+  }
+}

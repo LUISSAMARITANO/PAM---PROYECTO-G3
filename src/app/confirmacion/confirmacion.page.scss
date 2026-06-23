@@ -1,0 +1,257 @@
+$primary-gradient: linear-gradient(135deg, #ff3d1f 0%, #ff8d15 100%);
+$success-color: #2dd36f;
+$dark-text: #1a2530;
+$light-bg: #f8fafd;
+$border-color: #eef2f6;
+
+ion-toolbar {
+  --background: linear-gradient(90deg, #e60000 0%, #ff7e00 100%) !important;
+  border-bottom: 1px solid $border-color;
+  
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    
+    .page-logo {
+      height: 25px;
+    }
+  }
+}
+
+ion-content {
+  --background: #{$light-bg};
+}
+
+.confirmation-container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 8px 4px 24px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+// Icono animado superior
+.success-section {
+  text-align: center;
+  margin-top: 10px;
+
+  .success-icon-circle {
+    width: 72px;
+    height: 72px;
+    background: rgba(45, 211, 111, 0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px auto;
+    border: 2px solid rgba(45, 211, 111, 0.2);
+    
+    .success-icon {
+      font-size: 42px;
+      color: $success-color;
+    }
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: $dark-text;
+    margin: 0 0 6px 0;
+  }
+
+  p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+  }
+}
+
+// Efecto de Ticket / Recibo
+.ticket-receipt {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f0f4f8;
+  overflow: hidden;
+
+  .ticket-header-card {
+    background: #fafcfe;
+    padding: 24px 20px;
+    text-align: center;
+    border-bottom: 1px dashed #e2e8f0;
+
+    .ticket-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #94a3b8;
+    }
+
+    .reservation-number {
+      font-size: 26px;
+      font-weight: 800;
+      color: $dark-text;
+      margin: 8px 0;
+      letter-spacing: 1px;
+    }
+
+    .small-text {
+      font-size: 12px;
+      color: #64748b;
+      margin: 0;
+    }
+  }
+
+  .ticket-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+}
+
+// Filas internas del Ticket
+.detail-row {
+  .item-info {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+
+    ion-icon {
+      font-size: 20px;
+      color: #ff4500;
+      margin-top: 2px;
+    }
+  }
+
+  .detail-label {
+    font-size: 12px;
+    color: #94a3b8;
+    display: block;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .detail-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: $dark-text;
+    margin: 0;
+  }
+
+  .seating-highlight {
+    color: #ff4500;
+  }
+}
+
+// Lista de Pasajeros Interna
+.passenger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+
+  .passenger {
+    font-size: 14.5px;
+    .p-index {
+      color: #64748b;
+      margin-right: 6px;
+    }
+    .p-name {
+      font-weight: 600;
+      color: $dark-text;
+    }
+  }
+}
+
+// Separador simulador de ticket físico
+.ticket-divider {
+  position: relative;
+  height: 1px;
+  border-top: 1px dashed #cbd5e1;
+  margin: 6px -20px;
+
+  .notch {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #{$light-bg};
+    border-radius: 50%;
+    top: -8px;
+    border: 1px solid #f0f4f8;
+
+    &.left { left: -9px; box-shadow: inset -3px 0 4px rgba(0,0,0,0.01); }
+    &.right { right: -9px; box-shadow: inset 3px 0 4px rgba(0,0,0,0.01); }
+  }
+}
+
+.total-row {
+  margin-top: 4px;
+  .total-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ff4500;
+    margin: 0;
+  }
+}
+
+// Caja informativa de alerta inferior
+.info-box-alert {
+  background: rgba(255, 69, 0, 0.04);
+  border: 1px solid rgba(255, 69, 0, 0.1);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+
+  ion-icon {
+    font-size: 26px;
+    color: #ff4500;
+    flex-shrink: 0;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #475569;
+    line-height: 1.4;
+  }
+}
+
+// Botones inferiores
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  ion-button {
+    height: 48px;
+    font-weight: 700;
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .btn-download {
+    --color: #ff4500;
+    --border-color: #ff4500;
+    --border-radius: 10px;
+  }
+
+  .btn-search-new {
+    --background: #{$primary-gradient};
+    --border-radius: 10px;
+    --box-shadow: 0 4px 12px rgba(237, 36, 118, 0.2);
+  }
+}
+
+.copyright {
+  text-align: center;
+  font-size: 11px;
+  color: #94a3b8;
+  margin: 12px 0 0 0;
+}

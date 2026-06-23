@@ -1,0 +1,267 @@
+/* ==========================================================================
+   CONFIGURACIÓN DEL HEADER (STICKY / FLOTANTE)
+   ========================================================================== */
+ion-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  box-shadow: none;
+}
+
+/* Toolbar que se mantiene fijo arriba al hacer scroll */
+.sticky-toolbar {
+  --background: linear-gradient(90deg, #e60000 0%, #ff7e00 100%) !important;
+  --color: #ffffff;
+  --border-width: 0;
+  padding-top: env(safe-area-inset-top, 0px); /* Evita que el logo choque con el notch o la hora */
+}
+
+/* Tamaño y centrado del logo dentro del header flotante */
+.header-scroll-logo {
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   ESTILOS GENERALES DE LA PÁGINA DE LOGIN
+   ========================================================================== */
+.login-page {
+  --background: #f4f8ff;
+  min-height: 100%;
+}
+
+/* Sección naranja superior */
+.hero-top {
+  position: relative;
+  background: linear-gradient(90deg, #e60000 0%, #ff7e00 100%) !important;
+  border-bottom-left-radius: 42px;
+  border-bottom-right-radius: 42px;
+  /* Aumentamos el espacio inicial para que el texto baje notablemente */
+  padding: calc(110px + env(safe-area-inset-top, 0px)) 24px 60px;
+  overflow: hidden;
+}
+
+/* Elementos decorativos (círculos difuminados) */
+.hero-decor {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.22;
+}
+
+/* Contenido del Hero (Logo grande de bienvenida y textos) */
+.hero-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  /* Espaciado extra de seguridad por si acaso */
+  margin-top: 10px; 
+}
+
+.hero-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.15));
+}
+
+.hero-content h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.hero-content p {
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   PANEL DEL FORMULARIO (TARJETA)
+   ========================================================================== */
+.form-panel {
+  margin: -40px 20px 20px;
+}
+
+.form-card {
+  border-radius: 28px;
+  box-shadow: 0 30px 70px rgba(34, 69, 159, 0.12);
+  overflow: hidden;
+}
+
+/* Selector superior de Login / Registro */
+.mode-switch {
+  display: flex;
+  background: #fff1ea;
+  padding: 8px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  gap: 8px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: #8f5f45;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.mode-btn.active {
+  background: linear-gradient(135deg, #ff3d1f 0%, #ff8d15 100%);
+  color: #fff;
+  box-shadow: 0 14px 24px rgba(255, 63, 23, 0.22);
+}
+
+/* Campos de entrada y textos internos */
+.form-content {
+  padding: 28px 22px 26px;
+}
+
+.form-content h2 {
+  margin: 0;
+  text-align: center;
+  color: #1e2530;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.form-content .subtitle {
+  margin: 10px auto 26px;
+  text-align: center;
+  color: #7d5845;
+  font-size: 14px;
+  max-width: 280px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group ion-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #6d4a3c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-group ion-input {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  --background: #fff4f1;
+  --border-radius: 16px;
+  border: none;
+  font-size: 15px;
+}
+
+.form-group ion-input::part(native) {
+  background: transparent;
+}
+
+/* Botón de acción principal */
+.action-button {
+  --border-radius: 16px;
+  --background: linear-gradient(135deg, #ff3d1f 0%, #ff8d15 100%);
+  --box-shadow: 0 16px 30px rgba(245, 208, 201, 0.2);
+  height: 52px;
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+/* Mensajes de error y links inferiores */
+.error-message {
+  background: #ffecec;
+  border-left: 4px solid #ef4a5b;
+  color: #8b2530;
+  padding: 14px 16px;
+  border-radius: 16px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.toggle-mode {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.toggle-mode p {
+  margin: 0;
+  color: #5b4f4c;
+  font-size: 13px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #ff3f17;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 4px;
+}
+
+/* Enlaces de prueba / modo demo */
+.demo-link {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: #fff2ec;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 109, 66, 0.18);
+}
+
+.demo-link p {
+  margin: 0;
+  font-size: 12px;
+  color: #9d4a30;
+  font-weight: 700;
+}
+
+.demo-btn {
+  background: #fff4f0;
+  border: 1px solid #ffb593;
+  border-radius: 14px;
+  color: #c0411b;
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.demo-btn:hover {
+  background: #ffe6da;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .hero-top {
+    padding: calc(45px + env(safe-area-inset-top, 0px)) 18px 52px;
+  }
+
+  .form-panel {
+    margin: -32px 16px 16px;
+  }
+
+  .form-content {
+    padding: 24px 18px 22px;
+  }
+}

@@ -1,0 +1,112 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="sticky-toolbar">
+    <div class="header-inner">
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/buses" color="light" text=""></ion-back-button>
+      </ion-buttons>
+      <div class="logo">
+        <img src="/assets/icon/armonia-logo.png" alt="ArmoniA" class="page-logo" />
+      </div>
+      <ion-buttons slot="end">
+        <ion-menu-button color="light"></ion-menu-button>
+      </ion-buttons>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="seats-page">
+  <div class="seats-container">
+    <h2>Selecciona tus asientos</h2>
+    <p class="instruction">Selecciona {{ numeroPasajeros }} asiento(s) (<span class="highlight">{{ asientosSeleccionados.length }}</span> seleccionado(s))</p>
+
+    <!-- Leyenda rediseñada tipo Chips -->
+    <div class="legend">
+      <div class="legend-item">
+        <div class="seat-sample available"></div>
+        <span>Disponible</span>
+      </div>
+      <div class="legend-item">
+        <div class="seat-sample selected"></div>
+        <span>Tu Asiento</span>
+      </div>
+      <div class="legend-item">
+        <div class="seat-sample occupied"></div>
+        <span>Ocupado</span>
+      </div>
+    </div>
+
+    <!-- Simulación del Bus Físico -->
+    <div class="bus-frame">
+      <div class="bus-front">
+        <div class="conductor-section">
+          <ion-icon name="disc-outline" class="steering-wheel"></ion-icon>
+          <p>Cabina</p>
+        </div>
+      </div>
+      
+      <div class="bus-layout">
+        <!-- Bloque izquierdo (columnas 1-2) -->
+        <div class="seats-block left-block">
+          <div class="seats-row" *ngFor="let fila of [1,2,3,4,5,6,7,8]">
+            <button
+              *ngFor="let asiento of getAsientosBloque([1,2]) | slice: (fila-1)*2 : fila*2"
+              (click)="toggleAsiento(asiento)"
+              [class.available]="asiento.disponible && !isAsientoSeleccionado(asiento)"
+              [class.selected]="isAsientoSeleccionado(asiento)"
+              [class.occupied]="!asiento.disponible"
+              [disabled]="!asiento.disponible && !isAsientoSeleccionado(asiento)"
+              class="seat-btn"
+            >
+              <span class="seat-cushion">{{ asiento.numero }}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pasillo Central (Implícito por el espacio intermedio) -->
+        <div class="bus-aisle"></div>
+
+        <!-- Bloque derecho (columnas 3-4) -->
+        <div class="seats-block right-block">
+          <div class="seats-row" *ngFor="let fila of [1,2,3,4,5,6,7,8]">
+            <button
+              *ngFor="let asiento of getAsientosBloque([3,4]) | slice: (fila-1)*2 : fila*2"
+              (click)="toggleAsiento(asiento)"
+              [class.available]="asiento.disponible && !isAsientoSeleccionado(asiento)"
+              [class.selected]="isAsientoSeleccionado(asiento)"
+              [class.occupied]="!asiento.disponible"
+              [disabled]="!asiento.disponible && !isAsientoSeleccionado(asiento)"
+              class="seat-btn"
+            >
+              <span class="seat-cushion">{{ asiento.numero }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen de compra estilo Tarjeta Flotante -->
+    <div class="selected-seats-card">
+      <div class="card-info">
+        <span class="label">Asientos:</span>
+        <span class="value">{{ getAsientosSeleccionadosFormato() || 'Ninguno' }}</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-info">
+        <span class="label">Monto Total:</span>
+        <span class="price">S/ {{ totalPrecio }}</span>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border custom-footer">
+  <div class="footer-buttons">
+    <ion-button expand="block" fill="outline" class="btn-back" (click)="volver()">
+      Volver
+    </ion-button>
+    <ion-button expand="block" class="btn-continue" (click)="continuar()" [disabled]="!puedeContinuar()">
+      Continuar
+    </ion-button>
+  </div>
+  <p class="copyright">© 2026 Turismo Armonía · Todos los derechos reservados</p>
+</ion-footer>
